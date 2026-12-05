@@ -13,9 +13,13 @@
   --blue-50: #f1f6fe;
   --sky: #0e8fd6;
   --sky-soft: #dff2fc;
-  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Calibri for everything visible on the page surface. Carlito (metric-compatible, from Google Fonts) covers devices without Calibri.
+     The toggled content (abstract, BibTeX) keeps its own fonts: --detail and --code. */
+  --sans: Calibri, Carlito, "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: var(--sans);
+  --detail: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -37,7 +41,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  font-family: var(--sans); font-size: 17.5px; line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--blue-700); text-decoration: none; }
@@ -60,18 +64,18 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   color: var(--blue-700); background: var(--blue-100);
 }
 .hero .eyebrow {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase;
   color: var(--blue-700); margin: 0 0 8px;
 }
 .hero h1 {
-  font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.1;
-  letter-spacing: -0.6px; margin: 0;
+  font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.1;
+  letter-spacing: -0.3px; margin: 0;
 }
-.hero .role { margin: 10px 0 18px; font-size: 16px; color: var(--muted); }
+.hero .role { margin: 10px 0 18px; font-size: 17.5px; color: var(--muted); }
 .hero .role span { display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips a {
-  display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 14px;
+  display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 15.5px;
   color: var(--blue-700); background: var(--card); border: 1px solid var(--line);
 }
 .chips a:hover { border-color: var(--blue-500); text-decoration: none; }
@@ -84,7 +88,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
 .nav a {
-  white-space: nowrap; font-size: 14px; color: var(--muted);
+  white-space: nowrap; font-size: 16px; color: var(--muted);
   padding: 5px 12px; border-radius: 999px;
 }
 .nav a:hover { background: var(--blue-100); color: var(--blue-700); text-decoration: none; }
@@ -95,14 +99,14 @@ main section { padding: 8px 0 30px; margin-bottom: 14px; }
 main section + section { border-top: 1px solid var(--line); padding-top: 34px; }
 main h2 {
   display: flex; align-items: center; gap: 10px;
-  font-family: var(--serif); font-weight: 600; font-size: 23px; letter-spacing: -0.3px;
+  font-family: var(--serif); font-weight: 700; font-size: 25px; letter-spacing: 0;
   color: var(--ink); margin: 0 0 18px;
 }
 main h2::before {
   content: ""; width: 4px; height: 20px; border-radius: 2px;
   background: var(--blue-500);
 }
-.lede { font-family: var(--serif); font-size: 21px; line-height: 1.5; letter-spacing: -0.1px; margin: 0 0 14px; }
+.lede { font-family: var(--serif); font-size: 21px; line-height: 1.45; letter-spacing: 0; margin: 0 0 14px; }
 .about p { margin: 0 0 12px; }
 .interests { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .interests li {
@@ -115,15 +119,15 @@ main h2::before {
 .rows li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 10px 0; align-items: start; }
 .rows li + li { border-top: 1px solid var(--blue-100); }
 .rows .when {
-  justify-self: start; font-family: var(--mono); font-size: 12px; color: var(--blue-700);
+  justify-self: start; font-family: var(--mono); font-size: 13.5px; color: var(--blue-700);
   background: var(--blue-50); border: 1px solid var(--blue-100);
   padding: 2px 9px; border-radius: 6px; margin-top: 2px; white-space: nowrap;
 }
 .rows .what strong { font-weight: 600; }
-.rows .what .sub { display: block; color: var(--muted); font-size: 14.5px; }
+.rows .what .sub { display: block; color: var(--muted); font-size: 16px; }
 
 /* ---------- publications ---------- */
-.pub-note { color: var(--muted); font-size: 14px; margin: -8px 0 8px; }
+.pub-note { color: var(--muted); font-size: 15.5px; margin: -8px 0 8px; }
 .pub { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 22px 0; }
 .pub + .pub { border-top: 1px solid var(--blue-100); }
 .pub--text { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
@@ -143,19 +147,19 @@ main h2::before {
 .pub .thumb--tile i { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; display: block; margin-top: 8px; color: var(--muted); }
 .pub .venue { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .pub .venue span {
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.6px; text-transform: uppercase;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.6px; text-transform: uppercase;
   padding: 2px 9px; border-radius: 6px;
 }
 .pub .venue .tag { background: var(--blue-100); color: var(--blue-700); font-weight: 500; }
 .pub .venue .note { background: transparent; color: var(--muted); padding-left: 2px; padding-right: 2px; }
 .pub .venue .flag { background: transparent; color: var(--sky); border: 1px solid var(--sky-soft); }
-.pub h3 { font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.15px; margin: 0 0 6px; }
-.pub .authors { font-size: 14.5px; margin: 0 0 3px; }
-.pub .authors .me { font-weight: 650; color: var(--blue-700); }
-.pub .where { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.pub h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 1.3; letter-spacing: 0; margin: 0 0 6px; }
+.pub .authors { font-size: 16.5px; margin: 0 0 3px; }
+.pub .authors .me { font-weight: 700; color: var(--blue-700); }
+.pub .where { font-size: 15.5px; color: var(--muted); margin: 0 0 12px; }
 .pub .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
 .pub .links > a, .pub details > summary {
-  font-size: 13px; font-weight: 500; padding: 4px 13px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 400; padding: 4px 13px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--blue-700); background: transparent;
   cursor: pointer; list-style: none; display: inline-block;
 }
@@ -168,17 +172,17 @@ main h2::before {
 .pub .abstract {
   margin: 12px 0 0; padding: 14px 18px; border-radius: 0 10px 10px 0;
   border-left: 3px solid var(--blue-500); background: var(--blue-50);
-  font-size: 14.5px; line-height: 1.65;
+  font-family: var(--detail); font-size: 14.5px; line-height: 1.65;
 }
 
-.pub .award { font-size: 13.5px; color: var(--sky); margin: -6px 0 12px; }
+.pub .award { font-size: 15px; color: var(--sky); margin: -6px 0 12px; }
 .pub .award::before { content: "★ "; }
 .pub .bib {
   margin: 12px 0 0; padding: 14px 18px; border-radius: 10px; overflow-x: auto;
   background: var(--blue-50); border: 1px solid var(--blue-100);
-  font-family: var(--mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--code); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
 }
-footer { color: var(--muted); font-size: 13px; padding: 6px 0 44px; text-align: center; }
+footer { color: var(--muted); font-size: 14.5px; padding: 6px 0 44px; text-align: center; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
