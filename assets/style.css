@@ -126,6 +126,7 @@ main h2::before {
 .pub-note { color: var(--muted); font-size: 14px; margin: -8px 0 8px; }
 .pub { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 22px 0; }
 .pub + .pub { border-top: 1px solid var(--blue-100); }
+.pub--text { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
 .pub:last-child { padding-bottom: 4px; }
 .pub .thumb {
   display: block; align-self: start; overflow: hidden;
