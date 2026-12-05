@@ -91,6 +91,47 @@
   },
   {
    "@type": "ScholarlyArticle",
+   "headline": "Vamos: Accelerating Sparse Matrix Multiplication by Mitigating Merge-Stage Bottleneck",
+   "name": "Vamos: Accelerating Sparse Matrix Multiplication by Mitigating Merge-Stage Bottleneck",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Jiho Park"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Wonho Cho"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Enhyeok Jang"
+    },
+    {
+     "@type": "Person",
+     "name": "Jiwon Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027"
+   },
+   "datePublished": "2027",
+   "abstract": "Sparse general matrix-matrix multiplication (SpGEMM) is a fundamental primitive in a wide range of sparse applications. Recent accelerators commonly adopt the row-wise product (RoW) dataflow, where a multiplication stage generates partial sum rows (psums) that are then merged into output rows. RoW-based accelerators require balanced execution between the multiplication and merge stages to achieve high performance. However, we find that the merge stage often becomes the performance bottleneck due to i) limited merge-stage parallelism, ii) longer merge-task latency than the multiplication stage, and iii) inefficient cache utilization due to buffered psums. Although existing tree-based merging techniques improve merge-stage parallelism, they alone cannot address the remaining two challenges. To this end, we propose Vamos, a RoW-based SpGEMM accelerator that addresses the remaining merge-stage bottlenecks. We observe that merge tasks may intrinsically entail more work than multiplication tasks, as merge tasks process matching and unmatched nonzero entries across two input psums. Building on existing tree-based merging, Vamos accelerates individual merge tasks through bidirectional streaming, enabling each merge unit to process the input psums from both ends concurrently. A lightweight partitioning method forms aligned regions while effectively balancing the work between the two streams. Still, when psums continue to exert pressure on the cache, frequent cache misses can occur. To further improve the performance, Vamos employs a gating unit that dynamically throttles multiplication-task assignments to mitigate psum-induced cache thrashing. By mitigating the imbalance between the multiplication and merge stages, Vamos reduces merge-only cycles by 87.29% and achieves 2.96× speedup over a state-of-the-art RoW-based accelerator."
+  },
+  {
+   "@type": "ScholarlyArticle",
    "headline": "SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting",
    "name": "SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting",
    "author": [
@@ -479,6 +520,7 @@
     <section id="news">
       <h2>News</h2>
       <ul class="rows">
+        <li><span class="when">Nov 2026</span><span class="what"><strong>Vamos</strong> was accepted to HPCA 2027.</span></li>
         <li><span class="when">Nov 2026</span><span class="what"><strong>Prism</strong> was accepted to HPCA 2027.</span></li>
         <li><span class="when">Oct 2026</span><span class="what"><strong>SLGS</strong> was presented at PACT 2026.</span></li>
         <li><span class="when">Jun 2026</span><span class="what">Three papers at ISCA 2026: <strong>MXFFP</strong>, <strong>SLICE</strong>, and <strong>ShadowUpdate</strong>.</span></li>
@@ -501,6 +543,22 @@
           <div class="links"><details><summary>Abstract</summary><p class="abstract">Video diffusion models (VDMs) achieve high generation quality but suffer from the high computational cost of 3D full attention over long token sequences, making self-attention a major performance bottleneck. Sparse attention has been explored to mitigate this cost by selecting only important tokens and computing attention only on them. Among these approaches, dynamic token-wise methods achieve the highest accuracy through fine-grained token selection, but incur substantial prediction and sparse-map overhead across the full sequence. To reduce this overhead, we revisit head patterns in VDMs and observe strong frame-block-level correlations, which enable sparse maps generated from only a small number of frame blocks to be reused across the rest. Based on this observation, we propose Prism, a pattern-aware reuse-based sparse attention framework for VDMs. Prism exploits head-pattern characteristics to reuse sparse maps across frame blocks, substantially reducing prediction and memory overhead while preserving accuracy. We further introduce selective renormalization, which corrects sparse-softmax approximation errors only for error-prone heads, improving accuracy with minimal overhead. To enable efficient execution of sparse attention, we also design a scheduler that leverages Prism&#x27;s reusable sparse maps to overlap scheduling with attention computation, and a hardware architecture that fully supports the proposed framework. Overall, Prism achieves 1.48× average and up to 1.91× speedup over a token-wise sparse-attention accelerator, with higher accuracy on average.</p></details><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2027prism,
   author    = {Sungbin Kim and Hyunwuk Lee and Dongho Ha and Hyun Jae Oh and Sungwoo Kim and Junsung Kim and Ipoom Jeong and Yingyan (Celine) Lin and Won Woo Ro},
   title     = {{Prism: Accelerating Video Diffusion Model via Pattern-Aware Reuse-based Sparse Attention}},
+  booktitle = {2027 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
+  year      = {2027},
+  note      = {To appear}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub pub--text" id="vamos">
+        
+        <div>
+          <p class="venue"><span class="tag">HPCA 2027</span><span class="note">To appear</span></p>
+          <h3>Vamos: Accelerating Sparse Matrix Multiplication by Mitigating Merge-Stage Bottleneck</h3>
+          <p class="authors">Jiho Park, <span class="me">Sungbin Kim</span>, Wonho Cho, Sungwoo Kim, Enhyeok Jang, Jiwon Lee, and Won Woo Ro</p>
+          <p class="where">IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Sparse general matrix-matrix multiplication (SpGEMM) is a fundamental primitive in a wide range of sparse applications. Recent accelerators commonly adopt the row-wise product (RoW) dataflow, where a multiplication stage generates partial sum rows (psums) that are then merged into output rows. RoW-based accelerators require balanced execution between the multiplication and merge stages to achieve high performance. However, we find that the merge stage often becomes the performance bottleneck due to i) limited merge-stage parallelism, ii) longer merge-task latency than the multiplication stage, and iii) inefficient cache utilization due to buffered psums. Although existing tree-based merging techniques improve merge-stage parallelism, they alone cannot address the remaining two challenges. To this end, we propose Vamos, a RoW-based SpGEMM accelerator that addresses the remaining merge-stage bottlenecks. We observe that merge tasks may intrinsically entail more work than multiplication tasks, as merge tasks process matching and unmatched nonzero entries across two input psums. Building on existing tree-based merging, Vamos accelerates individual merge tasks through bidirectional streaming, enabling each merge unit to process the input psums from both ends concurrently. A lightweight partitioning method forms aligned regions while effectively balancing the work between the two streams. Still, when psums continue to exert pressure on the cache, frequent cache misses can occur. To further improve the performance, Vamos employs a gating unit that dynamically throttles multiplication-task assignments to mitigate psum-induced cache thrashing. By mitigating the imbalance between the multiplication and merge stages, Vamos reduces merge-only cycles by 87.29% and achieves 2.96× speedup over a state-of-the-art RoW-based accelerator.</p></details><details><summary>BibTeX</summary><pre class="bib">@inproceedings{park2027vamos,
+  author    = {Jiho Park and Sungbin Kim and Wonho Cho and Sungwoo Kim and Enhyeok Jang and Jiwon Lee and Won Woo Ro},
+  title     = {{Vamos: Accelerating Sparse Matrix Multiplication by Mitigating Merge-Stage Bottleneck}},
   booktitle = {2027 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
   year      = {2027},
   note      = {To appear}
