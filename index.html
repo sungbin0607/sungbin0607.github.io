@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sungbin Kim · Computer Architecture</title>
+<meta name="description" content="Sungbin Kim is a Ph.D. candidate at Yonsei University and a visiting scholar at Georgia Tech, working on computer architecture and algorithm-hardware co-design for efficient AI.">
+<meta name="author" content="Sungbin Kim">
+<meta property="og:type" content="profile">
+<link rel="canonical" href="https://sungbin0607.github.io/">
+<meta property="og:url" content="https://sungbin0607.github.io/">
+<meta property="og:image" content="https://sungbin0607.github.io/assets/img/profile.jpg">
+<meta property="og:title" content="Sungbin Kim">
+<meta property="og:description" content="Sungbin Kim is a Ph.D. candidate at Yonsei University and a visiting scholar at Georgia Tech, working on computer architecture and algorithm-hardware co-design for efficient AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "name": "Sungbin Kim",
+   "jobTitle": "Ph.D. Candidate",
+   "affiliation": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Yonsei University"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Georgia Institute of Technology"
+    }
+   ],
+   "sameAs": [
+    "https://scholar.google.com/citations?user=K1HoL1MAAAAJ",
+    "https://www.linkedin.com/in/sungbin-kim-a9a0482b7/"
+   ],
+   "url": "https://sungbin0607.github.io/"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Prism: Accelerating Video Diffusion Model via Pattern-Aware Reuse-based Sparse Attention",
+   "name": "Prism: Accelerating Video Diffusion Model via Pattern-Aware Reuse-based Sparse Attention",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Dongho Ha"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyun Jae Oh"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Junsung Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Ipoom Jeong"
+    },
+    {
+     "@type": "Person",
+     "name": "Yingyan (Celine) Lin"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027"
+   },
+   "datePublished": "2027",
+   "abstract": "Video diffusion models (VDMs) achieve high generation quality but suffer from the high computational cost of 3D full attention over long token sequences, making self-attention a major performance bottleneck. Sparse attention has been explored to mitigate this cost by selecting only important tokens and computing attention only on them. Among these approaches, dynamic token-wise methods achieve the highest accuracy through fine-grained token selection, but incur substantial prediction and sparse-map overhead across the full sequence. To reduce this overhead, we revisit head patterns in VDMs and observe strong frame-block-level correlations, which enable sparse maps generated from only a small number of frame blocks to be reused across the rest. Based on this observation, we propose Prism, a pattern-aware reuse-based sparse attention framework for VDMs. Prism exploits head-pattern characteristics to reuse sparse maps across frame blocks, substantially reducing prediction and memory overhead while preserving accuracy. We further introduce selective renormalization, which corrects sparse-softmax approximation errors only for error-prone heads, improving accuracy with minimal overhead. To enable efficient execution of sparse attention, we also design a scheduler that leverages Prism's reusable sparse maps to overlap scheduling with attention computation, and a hardware architecture that fully supports the proposed framework. Overall, Prism achieves 1.48× average and up to 1.91× speedup over a token-wise sparse-attention accelerator, with higher accuracy on average."
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting",
+   "name": "SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Seunghyun Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Mingu Jung"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Dongho Ha"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Yingyan (Celine) Lin"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "International Conference on Parallel Architectures and Compilation Techniques (PACT), 2026"
+   },
+   "datePublished": "2026-10",
+   "abstract": "3D Gaussian Splatting (3DGS) has become a practical representation for high-quality novel view synthesis by rendering scenes as explicit Gaussian primitives. However, its forward pipeline is still dominated by sorting and rendering, and prior accelerators largely optimize these stages within the same square-tile-based execution framework. Our analysis shows that this organization is poorly matched to three structural properties of Gaussians. First, neighboring regions share strong candidate-set and ordering continuity, but square tiles weaken this locality through large tile strides. Second, each Gaussian’s effective projected area is available before rendering, yet exploiting it under two-dimensional tiles is expensive, leaving unnecessary pixel-level work and fewer opportunities to process non-overlapping Gaussians together. Third, projected Gaussians are often highly anisotropic with locally correlated dominant orientations, whereas square tiles remain isotropic work units. To address this mismatch, we propose a scanline-oriented rendering scheme and a corresponding in-GPU accelerator, SLGS. The scanline rendering pipeline partitions the image into macro-tiles and processes them as direction-aligned scanlines selected according to local Gaussian orientation. This organization enables ordering-state reuse across neighboring scanlines, low-overhead effective-area handling, packetized execution of non-overlapping Gaussian work, and 32-lane front-to-back compositing with lane-level feedback. Overall, SLGS achieves 12.43× speedup over original 3DGS, 2.36× speedup over the strongest prior accelerator, and 52.6–78.5% lower rendering energy than prior accelerators.",
+   "url": "https://pact2026.github.io/program/papers/pact26-final39.pdf"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "MXFFP: Microscaling Flexible Floating Point Format for Large-Scale AI Model Acceleration",
+   "name": "MXFFP: Microscaling Flexible Floating Point Format for Large-Scale AI Model Acceleration",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Dongho Ha"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Junsung Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Seunghyun Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Mingu Jung"
+    },
+    {
+     "@type": "Person",
+     "name": "Murali Annavaram"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026"
+   },
+   "datePublished": "2026-06",
+   "abstract": "The rise of AI/ML applications has reignited interest in floating-point formats beyond the IEEE 754 standard, leading to innovations such as Microscaling Floating-Point (MXFP). MXFP groups values into blocks that share a common exponent, allowing them to be represented as scaled FP values. This enables a reduced memory footprint and efficient hardware execution. However, due to the trend of shrinking bit-widths and increasing block sizes, MXFP faces growing inter-block and intra-block value diversity. The limited number of exponent and mantissa bits forces a tradeoff between range and precision across blocks, while packing more values into a block amplifies the variation within each block. As a result, fewer bits with larger blocks often lead to precision loss and degraded model accuracy. In this paper, we observe that these limitations can be addressed by flexibly assigning exponent and mantissa bits to match the value distribution of each block or element within a block, rather than relying on a single fixed MXFP configuration. Based on this observation, we propose MXFFP, a flexible numeric format that leverages diverse exponent-mantissa configurations at both the block and sub-block levels. This diversity allows MXFFP to better preserve the original value distribution, leading to higher inference accuracy for ML models even with larger block sizes. To support this format, we introduce efficient conversion mechanisms that transform FP16/BF16 values into MXFFP with a minimal runtime overhead and design a Tensor Core based hardware architecture that interprets and executes MXFFP using only a single configuration bit per block. Our evaluation shows that MXFFP significantly improves numerical accuracy, reducing perplexity by 2–5× in 4-bit settings across multiple LLMs, while maintaining hardware performance comparable to MXFP.",
+   "url": "https://ieeexplore.ieee.org/document/11617481"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "SLICE: A Selective Local Inference Framework with Codec Exploitation for Accelerating Video Super-Resolution",
+   "name": "SLICE: A Selective Local Inference Framework with Codec Exploitation for Accelerating Video Super-Resolution",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Mingu Jung"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Seunghyun Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Seunghyun Jin"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026"
+   },
+   "datePublished": "2026-06",
+   "abstract": "Video now constitutes the majority of network traffic, and users expect lag-free, high-quality playback. Since network bandwidth often cannot sustain high-quality streams, client-side Super-Resolution has become an attractive option. In particular, neural network-based Super-Resolution offers strong perceptual gains by recovering fine detail. However, running per-frame inference is costly on edge hardware and often pushes latency and power budgets beyond their limits. When server assistance is available, server-orchestrated Super-Resolution pipelines that decide the upscaling strategy in the server side can effectively reduce per-frame cost, but settings such as live streaming and on-device playback often preclude such support, highlighting the need for a client-only alternative. Since the standard bitstream provides the codec metadata to reconstruct the bits into pixel-level frames, we find that these codec metadata can act as a cue to accelerate the client-only Super-Resolution pipeline. Specifically, we observed that motion vectors and residuals can be used to locate regions where Super-Resolution yields the largest quality gains and to reveal unchanged areas that can be reused from the previous high-resolution frame. This enables selective patch-level inference on informative regions while reusing stable content and interpolating the rest, which keeps per-frame latency within budget with minimal quality loss. Based on these observations, we present Slice, a framework that applies different upscaling strategies to patches within a frame according to their codec-derived characteristics. Slice runs entirely on the client using only client-side information and can further exploit energy-efficient hardware decoder by leveraging codec metadata available in the standard bitstream. Across real-world videos, Slice delivers 2.72× speedup and reduces energy consumption by 62.57% compared to per-frame inference.",
+   "url": "https://ieeexplore.ieee.org/document/11617444"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Reducing Page Faults via Invalidation-Based Mapping Propagation in Multi-GPU Systems",
+   "name": "Reducing Page Faults via Invalidation-Based Mapping Propagation in Multi-GPU Systems",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Junsung Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Dongho Ha"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Wonho Cho"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Yufei Ding"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026"
+   },
+   "datePublished": "2026-06",
+   "abstract": "Unified Virtual Memory in multi-GPU systems provides scalable hardware resources with simplified memory management to users. However, its performance is often restricted by high-latency page faults. When a page migrates, the migration mechanism invalidates old mappings on all GPUs but updates the new mapping only on the destination GPU. This leaves other GPUs' page table entries invalid, generating subsequent page faults when the non-destination GPUs attempt to access the migrated page. Additionally, we observe that naively updating all GPUs' entries incurs extra page table walks, resulting in significant latency overhead. To address this, we propose ShadowUpdate, a redesign of the migration handling mechanism to reduce page faults by leveraging the invalidation phase. ShadowUpdate exploits the existing invalidation broadcast to proactively propagate the new mapping simultaneously. By combining invalidation and mapping updates, this approach eliminates redundant page faults and the associated page table walks, accelerating the overall migration process. To ensure correctness, ShadowUpdate also includes a lightweight in-flight migration tracker that holds translation requests during migration, records the new mapping at invalidation, and releases the requests once the page copy completes to prevent invalid accesses. ShadowUpdate improves overall performance by 1.40× on average over a baseline UVM design across 14 representative multi-GPU UVM workloads.",
+   "url": "https://ieeexplore.ieee.org/document/11617546"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "BitL: A Hybrid Bit-Serial and Parallel Deep Learning Accelerator for Critical Path Reduction",
+   "name": "BitL: A Hybrid Bit-Serial and Parallel Deep Learning Accelerator for Critical Path Reduction",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Seunghyun Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Dongho Ha"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM International Symposium on Microarchitecture (MICRO), 2025"
+   },
+   "datePublished": "2025-10",
+   "abstract": "As deep neural networks (DNNs) advance, their computational demands have grown immensely. In this context, previous research introduced bit-wise computation to enhance silicon efficiency, along with skipping unnecessary zero-bit calculations. However, we observe that existing bit-wise approaches miss an opportunity to optimize the critical computation path, as they process groups of values sequentially from the most significant bits (MSBs) to the least significant bits (LSBs). To address this limitation, we propose BitL, a novel bit-wise computing unit designed to minimize the critical path and improve the throughput. BitL dynamically switches between horizontal and vertical data lookups across sub-tiles during Multiply-Accumulate (MAC) operations. Additionally, it presents an innovative optimization technique to maximize the utilization of computing units while switching its lookup direction. Our evaluation demonstrates that BitL delivers up to 1.92× higher throughput compared to a baseline DNN accelerator and achieves a 1.24× improvement over recent zero-bit skipping accelerators. Furthermore, BitL improves energy efficiency by 2.06× on average, with a silicon area overhead of only 5.71%.",
+   "url": "https://dl.acm.org/doi/10.1145/3725843.3756044"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "CVMAX: Accelerator Architecture with Polar Form Multiplication for Complex-Valued Neural Networks",
+   "name": "CVMAX: Accelerator Architecture with Polar Form Multiplication for Complex-Valued Neural Networks",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM Design Automation Conference (DAC), 2025"
+   },
+   "datePublished": "2025-06",
+   "abstract": "Complex-Valued Neural Networks (CVNNs) have demonstrated high performance in applications where complex numbers are essential, but suffer from higher computational and memory overheads. Since their target applications often operate in resource-constrained environments, optimizing CVNNs for energy and area efficiency is important for their acceleration. To resolve these challenges, we present CVMAX, a software-hardware co-design for energy and area-efficient CVNN acceleration. CVMAX introduces a specialized quantization technique based on polar form representation and shift quantization. The technique significantly reduces the bit width of CVNNs and computational complexity compared to conventional quantization with rectangular form. Moreover, shift quantization leverages the computational simplicity of multiplication in polar form, reducing the complexity of complex number multiplication. With the quantization technique, we designed a dedicated hardware accelerator that supports CVMAX data and its associated arithmetic operations. In our evaluation, CVMAX achieves a 75% reduction in energy consumption and achieves a 4.44× speedup compared to conventional accelerators.",
+   "url": "https://ieeexplore.ieee.org/document/11133125"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Ditto: Accelerating Diffusion Model via Temporal Value Similarity",
+   "name": "Ditto: Accelerating Diffusion Model via Temporal Value Similarity",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Wonho Cho"
+    },
+    {
+     "@type": "Person",
+     "name": "Mincheol Park"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2025"
+   },
+   "datePublished": "2025-03",
+   "abstract": "Diffusion models achieve superior performance in image generation tasks. However, it incurs significant computation overheads due to its iterative structure. To address these overheads, we analyze this iterative structure and observe that adjacent time steps in diffusion models exhibit high value similarity, leading to narrower differences between consecutive time steps. We adapt these characteristics to a quantized diffusion model and reveal that the majority of these differences can be represented with reduced bit-width, and even zero. Based on our observations, we propose the Ditto algorithm, a difference processing algorithm that leverages temporal similarity with quantization to enhance the efficiency of diffusion models. By exploiting the narrower differences and the distributive property of layer operations, it performs full bit-width operations for the initial time step and processes subsequent steps with temporal differences. In addition, Ditto execution flow optimization is designed to mitigate the memory overhead of temporal difference processing, further boosting the efficiency of the Ditto algorithm. We also design the Ditto hardware, a specialized hardware accelerator, fully exploiting the dynamic characteristics of the proposed algorithm. As a result, the Ditto hardware achieves up to 1.5× speedup and 17.74% energy saving compared to other accelerators.",
+   "url": "https://ieeexplore.ieee.org/document/10946815"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "AirGun: Adaptive Granularity Quantization for Accelerating Large Language Models",
+   "name": "AirGun: Adaptive Granularity Quantization for Accelerating Large Language Models",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Cheolhwan Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE International Conference on Computer Design (ICCD), 2024"
+   },
+   "datePublished": "2024-11",
+   "abstract": "Transformer-based models have evolved into Large Language Models (LLMs) by increasing model sizes to achieve higher accuracy, but they incur significant computational and memory costs. As quantization is a promising method to mitigate the huge cost of LLMs, the presence of outliers can lead to accuracy drops during quantization. Previous work pointed out LLMs have outliers only in specific input channels of activations. This suggests that per-input channel quantization would be beneficial, but it poses excessive computational overhead without optimization. To address these challenges, we propose a hardware and software co-design that mitigates the overhead of per-input channel quantization. We first propose AirGun, a quantization method that adaptively quantizes LLM modules. We observe that LLMs have high quantization sensitivity only in specific modules. Based on our observation, AirGun applies hardware-efficient per-tensor quantization for non-sensitive modules and per-input channel quantization for sensitive modules. For per-input channel quantization, we introduce early reconstruction and adaptive dyadic numbering, dismissing the overhead while exploiting its advantages. Additionally, we propose the AirGun accelerator that fully utilizes the advantages of AirGun. As a result, the AirGun accelerator achieves a 4.19× speedup and 63.16% lower energy consumption compared to the previous LM accelerator while achieving higher accuracy.",
+   "url": "https://ieeexplore.ieee.org/document/10818069"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Exploiting Inherent Properties of Complex Numbers for Accelerating Complex Valued Neural Networks",
+   "name": "Exploiting Inherent Properties of Complex Numbers for Accelerating Complex Valued Neural Networks",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Hyunwuk Lee"
+    },
+    {
+     "@type": "Person",
+     "name": "Hyungjun Jang"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungbin Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Sungwoo Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Wonho Cho"
+    },
+    {
+     "@type": "Person",
+     "name": "Won Woo Ro"
+    }
+   ],
+   "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "IEEE/ACM International Symposium on Microarchitecture (MICRO), 2023"
+   },
+   "datePublished": "2023-10",
+   "abstract": "Since conventional Deep Neural Networks (DNNs) use real numbers as their data, they are unable to capture the imaginary values and the correlations between real and imaginary values in applications that use complex numbers. To address this limitation, Complex Valued Neural Networks (CVNNs) have been introduced, enabling to capture the context of complex numbers for various applications such as Magnetic Resonance Imaging (MRI), radar, and sensing. CVNNs handle their data with complex numbers and adopt complex number arithmetic to their layer operations, so they exhibit distinct design challenges with real-valued DNNs. The first challenge is the data representation of the complex number, which requires two values for a single data, doubling the total data size of the networks. Moreover, due to the unique operations of the complex-valued layers, CVNNs require a specialized scheduling policy to fully utilize the hardware resources and achieve optimal performance. To mitigate the design challenges, we propose software and hardware co-design techniques that effectively resolves the memory and compute overhead of CVNNs. First, we propose Polar Form Aware Quantization (PAQ) that utilizes the characteristics of the complex number and their unique value distribution on CVNNs. Then, we propose our hardware accelerator that supports PAQ and CVNN operations. Lastly, we design a CVNN-aware scheduling scheme that optimizes the performance and resource utilization of an accelerator by aiming at the special layer operations of CVNN. PAQ achieves 62.5% data compression over CVNNs using FP16 while retaining a similar error with INT8 quantization, and our hardware support PAQ with only 2% area overhead over conventional systolic array architecture. In our evaluation, PAQ hardware with the scheduling scheme achieves a 32% lower latency and 30% lower energy consumption than other accelerators.",
+   "url": "https://dl.acm.org/doi/10.1145/3613424.3614287"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="avatar" src="assets/img/profile.jpg" alt="Portrait of Sungbin Kim">
+    <div>
+      <p class="eyebrow">Computer Architecture · Efficient AI</p>
+      <h1>Sungbin Kim</h1>
+      <p class="role"><span>Ph.D. Candidate, Yonsei University</span><span>Visiting Scholar, Georgia Institute of Technology</span></p>
+      <ul class="chips"><li><a href="mailto:sungbin.kim@yonsei.ac.kr">sungbin.kim@yonsei.ac.kr</a></li><li><a href="mailto:skim3815@gatech.edu">skim3815@gatech.edu</a></li><li><a href="https://scholar.google.com/citations?user=K1HoL1MAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/sungbin-kim-a9a0482b7/">LinkedIn</a></li></ul>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Research projects</a>
+    <a href="#service">Service</a>
+    <a href="#honors">Honors and teaching</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <main>
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p class="lede">I am a Ph.D. candidate in Electrical and Electronic Engineering at Yonsei University, advised by <a href="http://escal.yonsei.ac.kr/professor.html">Prof. Won Woo Ro</a>, and a visiting scholar at Georgia Institute of Technology, advised by <a href="https://eiclab.scs.gatech.edu/pages/team.html#PI">Prof. Yingyan (Celine) Lin</a>.</p>
+      <p>I study computer architecture. My research interests include parallel processing units (GPUs and accelerators) and DNN compression (pruning and quantization) to improve the performance and energy efficiency of DNN applications. I look for real-world problems in AI/ML acceleration and propose solutions that consider both hardware and software.</p><p>Recently, my research has focused on accelerating multi-agent systems and foundational DNN models, with ongoing work on compute and memory-access optimization.</p>
+      <ul class="interests"><li>DNN accelerator architecture</li><li>GPU architecture</li><li>Algorithm-hardware co-design</li><li>Diffusion models</li><li>Quantization and sparsity</li><li>Multi-agent systems</li></ul>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="rows">
+        <li><span class="when">Nov 2026</span><span class="what"><strong>Prism</strong> was accepted to HPCA 2027.</span></li>
+        <li><span class="when">Oct 2026</span><span class="what"><strong>SLGS</strong> was presented at PACT 2026.</span></li>
+        <li><span class="when">Jun 2026</span><span class="what">Three papers at ISCA 2026: <strong>MXFFP</strong>, <strong>SLICE</strong>, and <strong>ShadowUpdate</strong> (invalidation-based mapping propagation for multi-GPU systems).</span></li>
+        <li><span class="when">Mar 2026</span><span class="what">Joined the <a href="https://eiclab.scs.gatech.edu/">EIC Lab</a> at Georgia Tech as a visiting scholar.</span></li>
+        <li><span class="when">Oct 2025</span><span class="what"><strong>BitL</strong> was presented at MICRO 2025.</span></li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="pub-note">International conference papers, newest first. <sup>*</sup> marks equal contribution.</p>
+      
+      <article class="pub" id="prism">
+        <a class="thumb" href="assets/img/prism.webp"><img src="assets/img/prism.webp" alt="Overview of the Prism algorithm: profiling, prediction and sparse attention stages for temporal, misaligned temporal and spatial head patterns." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">HPCA 2027</span><span class="note">To appear</span><span class="flag">First author</span></p>
+          <h3>Prism: Accelerating Video Diffusion Model via Pattern-Aware Reuse-based Sparse Attention</h3>
+          <p class="authors"><span class="me">Sungbin Kim</span>, Hyunwuk Lee, Dongho Ha, Hyun Jae Oh, Sungwoo Kim, Junsung Kim, Ipoom Jeong, Yingyan (Celine) Lin, and Won Woo Ro</p>
+          <p class="where">IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Video diffusion models (VDMs) achieve high generation quality but suffer from the high computational cost of 3D full attention over long token sequences, making self-attention a major performance bottleneck. Sparse attention has been explored to mitigate this cost by selecting only important tokens and computing attention only on them. Among these approaches, dynamic token-wise methods achieve the highest accuracy through fine-grained token selection, but incur substantial prediction and sparse-map overhead across the full sequence. To reduce this overhead, we revisit head patterns in VDMs and observe strong frame-block-level correlations, which enable sparse maps generated from only a small number of frame blocks to be reused across the rest. Based on this observation, we propose Prism, a pattern-aware reuse-based sparse attention framework for VDMs. Prism exploits head-pattern characteristics to reuse sparse maps across frame blocks, substantially reducing prediction and memory overhead while preserving accuracy. We further introduce selective renormalization, which corrects sparse-softmax approximation errors only for error-prone heads, improving accuracy with minimal overhead. To enable efficient execution of sparse attention, we also design a scheduler that leverages Prism&#x27;s reusable sparse maps to overlap scheduling with attention computation, and a hardware architecture that fully supports the proposed framework. Overall, Prism achieves 1.48× average and up to 1.91× speedup over a token-wise sparse-attention accelerator, with higher accuracy on average.</p></details><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2027prism,
+  author    = {Sungbin Kim and Hyunwuk Lee and Dongho Ha and Hyun Jae Oh and Sungwoo Kim and Junsung Kim and Ipoom Jeong and Yingyan (Celine) Lin and Won Woo Ro},
+  title     = {{Prism: Accelerating Video Diffusion Model via Pattern-Aware Reuse-based Sparse Attention}},
+  booktitle = {2027 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
+  year      = {2027},
+  note      = {To appear}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="slgs">
+        <a class="thumb" href="assets/img/slgs.webp"><img src="assets/img/slgs.webp" alt="Overview of the SLGS scanline rendering pipeline: macro-tile setup, macro-tile-local sort and reuse, false-positive filtering, and packet construction and compositing." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">PACT 2026</span></p>
+          <h3>SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting</h3>
+          <p class="authors">Seunghyun Lee, Mingu Jung, Sungwoo Kim, <span class="me">Sungbin Kim</span>, Dongho Ha, Hyunwuk Lee, Yingyan (Celine) Lin, and Won Woo Ro</p>
+          <p class="where">International Conference on Parallel Architectures and Compilation Techniques (PACT), 2026</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">3D Gaussian Splatting (3DGS) has become a practical representation for high-quality novel view synthesis by rendering scenes as explicit Gaussian primitives. However, its forward pipeline is still dominated by sorting and rendering, and prior accelerators largely optimize these stages within the same square-tile-based execution framework. Our analysis shows that this organization is poorly matched to three structural properties of Gaussians. First, neighboring regions share strong candidate-set and ordering continuity, but square tiles weaken this locality through large tile strides. Second, each Gaussian’s effective projected area is available before rendering, yet exploiting it under two-dimensional tiles is expensive, leaving unnecessary pixel-level work and fewer opportunities to process non-overlapping Gaussians together. Third, projected Gaussians are often highly anisotropic with locally correlated dominant orientations, whereas square tiles remain isotropic work units. To address this mismatch, we propose a scanline-oriented rendering scheme and a corresponding in-GPU accelerator, SLGS. The scanline rendering pipeline partitions the image into macro-tiles and processes them as direction-aligned scanlines selected according to local Gaussian orientation. This organization enables ordering-state reuse across neighboring scanlines, low-overhead effective-area handling, packetized execution of non-overlapping Gaussian work, and 32-lane front-to-back compositing with lane-level feedback. Overall, SLGS achieves 12.43× speedup over original 3DGS, 2.36× speedup over the strongest prior accelerator, and 52.6–78.5% lower rendering energy than prior accelerators.</p></details><a href="https://pact2026.github.io/program/papers/pact26-final39.pdf">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{lee2026slgs,
+  author    = {Seunghyun Lee and Mingu Jung and Sungwoo Kim and Sungbin Kim and Dongho Ha and Hyunwuk Lee and Yingyan (Celine) Lin and Won Woo Ro},
+  title     = {{SLGS: A Structure-Aware Scanline Renderer for Efficient 3D Gaussian Splatting}},
+  booktitle = {Proceedings of the 2026 International Conference on Parallel Architectures and Compilation Techniques (PACT &#x27;26)},
+  year      = {2026},
+  publisher = {ACM}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="mxffp">
+        <a class="thumb" href="assets/img/mxffp.webp"><img src="assets/img/mxffp.webp" alt="Comparison of MXFP and MXFFP at different block sizes: MXFFP reaches the lowest quantization error with low overhead." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">ISCA 2026</span><span class="flag">Co-first author</span></p>
+          <h3>MXFFP: Microscaling Flexible Floating Point Format for Large-Scale AI Model Acceleration</h3>
+          <p class="authors">Sungwoo Kim<sup>*</sup>, <span class="me">Sungbin Kim<sup>*</sup></span>, Dongho Ha, Hyunwuk Lee, Junsung Kim, Seunghyun Lee, Mingu Jung, Murali Annavaram, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">The rise of AI/ML applications has reignited interest in floating-point formats beyond the IEEE 754 standard, leading to innovations such as Microscaling Floating-Point (MXFP). MXFP groups values into blocks that share a common exponent, allowing them to be represented as scaled FP values. This enables a reduced memory footprint and efficient hardware execution. However, due to the trend of shrinking bit-widths and increasing block sizes, MXFP faces growing inter-block and intra-block value diversity. The limited number of exponent and mantissa bits forces a tradeoff between range and precision across blocks, while packing more values into a block amplifies the variation within each block. As a result, fewer bits with larger blocks often lead to precision loss and degraded model accuracy. In this paper, we observe that these limitations can be addressed by flexibly assigning exponent and mantissa bits to match the value distribution of each block or element within a block, rather than relying on a single fixed MXFP configuration. Based on this observation, we propose MXFFP, a flexible numeric format that leverages diverse exponent-mantissa configurations at both the block and sub-block levels. This diversity allows MXFFP to better preserve the original value distribution, leading to higher inference accuracy for ML models even with larger block sizes. To support this format, we introduce efficient conversion mechanisms that transform FP16/BF16 values into MXFFP with a minimal runtime overhead and design a Tensor Core based hardware architecture that interprets and executes MXFFP using only a single configuration bit per block. Our evaluation shows that MXFFP significantly improves numerical accuracy, reducing perplexity by 2–5× in 4-bit settings across multiple LLMs, while maintaining hardware performance comparable to MXFP.</p></details><a href="https://ieeexplore.ieee.org/document/11617481">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2026mxffp,
+  author    = {Sungwoo Kim and Sungbin Kim and Dongho Ha and Hyunwuk Lee and Junsung Kim and Seunghyun Lee and Mingu Jung and Murali Annavaram and Won Woo Ro},
+  title     = {{MXFFP: Microscaling Flexible Floating Point Format for Large-Scale AI Model Acceleration}},
+  booktitle = {2026 ACM/IEEE 53rd Annual International Symposium on Computer Architecture (ISCA)},
+  year      = {2026},
+  pages     = {2505--2519},
+  doi       = {10.1109/ISCA66397.2026.00175}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="slice">
+        <a class="thumb" href="assets/img/slice.webp"><img src="assets/img/slice.webp" alt="Overview of the SLICE framework compared with per-frame and server-orchestrated super-resolution." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">ISCA 2026</span></p>
+          <h3>SLICE: A Selective Local Inference Framework with Codec Exploitation for Accelerating Video Super-Resolution</h3>
+          <p class="authors">Mingu Jung, <span class="me">Sungbin Kim</span>, Seunghyun Lee, Seunghyun Jin, Hyunwuk Lee, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026</p><p class="award">Samsung Industry-Academic Research Project Paper Award (2026)</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Video now constitutes the majority of network traffic, and users expect lag-free, high-quality playback. Since network bandwidth often cannot sustain high-quality streams, client-side Super-Resolution has become an attractive option. In particular, neural network-based Super-Resolution offers strong perceptual gains by recovering fine detail. However, running per-frame inference is costly on edge hardware and often pushes latency and power budgets beyond their limits. When server assistance is available, server-orchestrated Super-Resolution pipelines that decide the upscaling strategy in the server side can effectively reduce per-frame cost, but settings such as live streaming and on-device playback often preclude such support, highlighting the need for a client-only alternative. Since the standard bitstream provides the codec metadata to reconstruct the bits into pixel-level frames, we find that these codec metadata can act as a cue to accelerate the client-only Super-Resolution pipeline. Specifically, we observed that motion vectors and residuals can be used to locate regions where Super-Resolution yields the largest quality gains and to reveal unchanged areas that can be reused from the previous high-resolution frame. This enables selective patch-level inference on informative regions while reusing stable content and interpolating the rest, which keeps per-frame latency within budget with minimal quality loss. Based on these observations, we present Slice, a framework that applies different upscaling strategies to patches within a frame according to their codec-derived characteristics. Slice runs entirely on the client using only client-side information and can further exploit energy-efficient hardware decoder by leveraging codec metadata available in the standard bitstream. Across real-world videos, Slice delivers 2.72× speedup and reduces energy consumption by 62.57% compared to per-frame inference.</p></details><a href="https://ieeexplore.ieee.org/document/11617444">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{jung2026slice,
+  author    = {Mingu Jung and Sungbin Kim and Seunghyun Lee and Seunghyun Jin and Hyunwuk Lee and Won Woo Ro},
+  title     = {{SLICE: A Selective Local Inference Framework with Codec Exploitation for Accelerating Video Super-Resolution}},
+  booktitle = {2026 ACM/IEEE 53rd Annual International Symposium on Computer Architecture (ISCA)},
+  year      = {2026},
+  pages     = {1863--1877},
+  doi       = {10.1109/ISCA66397.2026.00134}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="pagefault">
+        <a class="thumb" href="assets/img/shadowupdate.webp"><img src="assets/img/shadowupdate.webp" alt="Overview of ShadowUpdate: the migration handling mechanism propagates the new mapping to all GPUs during invalidation." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">ISCA 2026</span></p>
+          <h3>Reducing Page Faults via Invalidation-Based Mapping Propagation in Multi-GPU Systems</h3>
+          <p class="authors">Junsung Kim, Dongho Ha, Sungwoo Kim, Wonho Cho, <span class="me">Sungbin Kim</span>, Yufei Ding, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM International Symposium on Computer Architecture (ISCA), 2026</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Unified Virtual Memory in multi-GPU systems provides scalable hardware resources with simplified memory management to users. However, its performance is often restricted by high-latency page faults. When a page migrates, the migration mechanism invalidates old mappings on all GPUs but updates the new mapping only on the destination GPU. This leaves other GPUs&#x27; page table entries invalid, generating subsequent page faults when the non-destination GPUs attempt to access the migrated page. Additionally, we observe that naively updating all GPUs&#x27; entries incurs extra page table walks, resulting in significant latency overhead. To address this, we propose ShadowUpdate, a redesign of the migration handling mechanism to reduce page faults by leveraging the invalidation phase. ShadowUpdate exploits the existing invalidation broadcast to proactively propagate the new mapping simultaneously. By combining invalidation and mapping updates, this approach eliminates redundant page faults and the associated page table walks, accelerating the overall migration process. To ensure correctness, ShadowUpdate also includes a lightweight in-flight migration tracker that holds translation requests during migration, records the new mapping at invalidation, and releases the requests once the page copy completes to prevent invalid accesses. ShadowUpdate improves overall performance by 1.40× on average over a baseline UVM design across 14 representative multi-GPU UVM workloads.</p></details><a href="https://ieeexplore.ieee.org/document/11617546">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2026reducing,
+  author    = {Junsung Kim and Dongho Ha and Sungwoo Kim and Wonho Cho and Sungbin Kim and Yufei Ding and Won Woo Ro},
+  title     = {{Reducing Page Faults via Invalidation-Based Mapping Propagation in Multi-GPU Systems}},
+  booktitle = {2026 ACM/IEEE 53rd Annual International Symposium on Computer Architecture (ISCA)},
+  year      = {2026},
+  pages     = {1480--1494},
+  doi       = {10.1109/ISCA66397.2026.00110}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="bitl">
+        <a class="thumb" href="assets/img/bitl.webp"><img src="assets/img/bitl.webp" alt="Architecture of the BitL core with priority encoders, direction controllers, activation selectors and bit shifters." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">MICRO 2025</span></p>
+          <h3>BitL: A Hybrid Bit-Serial and Parallel Deep Learning Accelerator for Critical Path Reduction</h3>
+          <p class="authors">Seunghyun Lee, Dongho Ha, <span class="me">Sungbin Kim</span>, Sungwoo Kim, Hyunwuk Lee, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM International Symposium on Microarchitecture (MICRO), 2025</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">As deep neural networks (DNNs) advance, their computational demands have grown immensely. In this context, previous research introduced bit-wise computation to enhance silicon efficiency, along with skipping unnecessary zero-bit calculations. However, we observe that existing bit-wise approaches miss an opportunity to optimize the critical computation path, as they process groups of values sequentially from the most significant bits (MSBs) to the least significant bits (LSBs). To address this limitation, we propose BitL, a novel bit-wise computing unit designed to minimize the critical path and improve the throughput. BitL dynamically switches between horizontal and vertical data lookups across sub-tiles during Multiply-Accumulate (MAC) operations. Additionally, it presents an innovative optimization technique to maximize the utilization of computing units while switching its lookup direction. Our evaluation demonstrates that BitL delivers up to 1.92× higher throughput compared to a baseline DNN accelerator and achieves a 1.24× improvement over recent zero-bit skipping accelerators. Furthermore, BitL improves energy efficiency by 2.06× on average, with a silicon area overhead of only 5.71%.</p></details><a href="https://dl.acm.org/doi/10.1145/3725843.3756044">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{lee2025bitl,
+  author    = {Seunghyun Lee and Dongho Ha and Sungbin Kim and Sungwoo Kim and Hyunwuk Lee and Won Woo Ro},
+  title     = {{BitL: A Hybrid Bit-Serial and Parallel Deep Learning Accelerator for Critical Path Reduction}},
+  booktitle = {Proceedings of the 58th IEEE/ACM International Symposium on Microarchitecture (MICRO &#x27;25)},
+  year      = {2025},
+  pages     = {1565--1578},
+  publisher = {ACM},
+  doi       = {10.1145/3725843.3756044}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="cvmax">
+        <a class="thumb" href="assets/img/cvmax.webp"><img src="assets/img/cvmax.webp" alt="Processing element of the CVMAX accelerator with Multiply and Convert units." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">DAC 2025</span></p>
+          <h3>CVMAX: Accelerator Architecture with Polar Form Multiplication for Complex-Valued Neural Networks</h3>
+          <p class="authors">Hyunwuk Lee, <span class="me">Sungbin Kim</span>, Sungwoo Kim, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM Design Automation Conference (DAC), 2025</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Complex-Valued Neural Networks (CVNNs) have demonstrated high performance in applications where complex numbers are essential, but suffer from higher computational and memory overheads. Since their target applications often operate in resource-constrained environments, optimizing CVNNs for energy and area efficiency is important for their acceleration. To resolve these challenges, we present CVMAX, a software-hardware co-design for energy and area-efficient CVNN acceleration. CVMAX introduces a specialized quantization technique based on polar form representation and shift quantization. The technique significantly reduces the bit width of CVNNs and computational complexity compared to conventional quantization with rectangular form. Moreover, shift quantization leverages the computational simplicity of multiplication in polar form, reducing the complexity of complex number multiplication. With the quantization technique, we designed a dedicated hardware accelerator that supports CVMAX data and its associated arithmetic operations. In our evaluation, CVMAX achieves a 75% reduction in energy consumption and achieves a 4.44× speedup compared to conventional accelerators.</p></details><a href="https://ieeexplore.ieee.org/document/11133125">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{lee2025cvmax,
+  author    = {Hyunwuk Lee and Sungbin Kim and Sungwoo Kim and Won Woo Ro},
+  title     = {{CVMAX: Accelerator Architecture with Polar Form Multiplication for Complex-Valued Neural Networks}},
+  booktitle = {2025 62nd ACM/IEEE Design Automation Conference (DAC)},
+  year      = {2025},
+  pages     = {1--7},
+  doi       = {10.1109/DAC63849.2025.11133125}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="ditto">
+        <a class="thumb" href="assets/img/ditto.webp"><img src="assets/img/ditto.webp" alt="Conventional computation versus Ditto computation: Ditto multiplies narrow temporal differences at low bit-width and skips zeros." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">HPCA 2025</span><span class="flag">Co-first author</span></p>
+          <h3>Ditto: Accelerating Diffusion Model via Temporal Value Similarity</h3>
+          <p class="authors"><span class="me">Sungbin Kim<sup>*</sup></span>, Hyunwuk Lee<sup>*</sup>, Wonho Cho, Mincheol Park, and Won Woo Ro</p>
+          <p class="where">IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2025</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Diffusion models achieve superior performance in image generation tasks. However, it incurs significant computation overheads due to its iterative structure. To address these overheads, we analyze this iterative structure and observe that adjacent time steps in diffusion models exhibit high value similarity, leading to narrower differences between consecutive time steps. We adapt these characteristics to a quantized diffusion model and reveal that the majority of these differences can be represented with reduced bit-width, and even zero. Based on our observations, we propose the Ditto algorithm, a difference processing algorithm that leverages temporal similarity with quantization to enhance the efficiency of diffusion models. By exploiting the narrower differences and the distributive property of layer operations, it performs full bit-width operations for the initial time step and processes subsequent steps with temporal differences. In addition, Ditto execution flow optimization is designed to mitigate the memory overhead of temporal difference processing, further boosting the efficiency of the Ditto algorithm. We also design the Ditto hardware, a specialized hardware accelerator, fully exploiting the dynamic characteristics of the proposed algorithm. As a result, the Ditto hardware achieves up to 1.5× speedup and 17.74% energy saving compared to other accelerators.</p></details><a href="https://ieeexplore.ieee.org/document/10946815">Paper</a><a href="https://arxiv.org/abs/2501.11211">arXiv</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2025ditto,
+  author    = {Sungbin Kim and Hyunwuk Lee and Wonho Cho and Mincheol Park and Won Woo Ro},
+  title     = {{Ditto: Accelerating Diffusion Model via Temporal Value Similarity}},
+  booktitle = {2025 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
+  year      = {2025},
+  pages     = {338--352},
+  doi       = {10.1109/HPCA61900.2025.00035}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="airgun">
+        <a class="thumb" href="assets/img/airgun.webp"><img src="assets/img/airgun.webp" alt="Overall process of AirGun: per-tensor quantization for non-sensitive modules and per-input-channel quantization with adaptive dyadic numbering and early reconstruction for sensitive modules." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">ICCD 2024</span><span class="flag">First author</span></p>
+          <h3>AirGun: Adaptive Granularity Quantization for Accelerating Large Language Models</h3>
+          <p class="authors"><span class="me">Sungbin Kim</span>, Hyunwuk Lee, Sungwoo Kim, Cheolhwan Kim, and Won Woo Ro</p>
+          <p class="where">IEEE International Conference on Computer Design (ICCD), 2024</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Transformer-based models have evolved into Large Language Models (LLMs) by increasing model sizes to achieve higher accuracy, but they incur significant computational and memory costs. As quantization is a promising method to mitigate the huge cost of LLMs, the presence of outliers can lead to accuracy drops during quantization. Previous work pointed out LLMs have outliers only in specific input channels of activations. This suggests that per-input channel quantization would be beneficial, but it poses excessive computational overhead without optimization. To address these challenges, we propose a hardware and software co-design that mitigates the overhead of per-input channel quantization. We first propose AirGun, a quantization method that adaptively quantizes LLM modules. We observe that LLMs have high quantization sensitivity only in specific modules. Based on our observation, AirGun applies hardware-efficient per-tensor quantization for non-sensitive modules and per-input channel quantization for sensitive modules. For per-input channel quantization, we introduce early reconstruction and adaptive dyadic numbering, dismissing the overhead while exploiting its advantages. Additionally, we propose the AirGun accelerator that fully utilizes the advantages of AirGun. As a result, the AirGun accelerator achieves a 4.19× speedup and 63.16% lower energy consumption compared to the previous LM accelerator while achieving higher accuracy.</p></details><a href="https://ieeexplore.ieee.org/document/10818069">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{kim2024airgun,
+  author    = {Sungbin Kim and Hyunwuk Lee and Sungwoo Kim and Cheolhwan Kim and Won Woo Ro},
+  title     = {{AirGun: Adaptive Granularity Quantization for Accelerating Large Language Models}},
+  booktitle = {2024 IEEE 42nd International Conference on Computer Design (ICCD)},
+  year      = {2024},
+  pages     = {645--652},
+  doi       = {10.1109/ICCD63220.2024.00103}
+}</pre></details></div>
+        </div>
+      </article>
+      <article class="pub" id="cvnn">
+        <a class="thumb" href="assets/img/cvnn.webp"><img src="assets/img/cvnn.webp" alt="Layer operation of a complex-valued neural network, split into real and imaginary parts." loading="lazy"></a>
+        <div>
+          <p class="venue"><span class="tag">MICRO 2023</span></p>
+          <h3>Exploiting Inherent Properties of Complex Numbers for Accelerating Complex Valued Neural Networks</h3>
+          <p class="authors">Hyunwuk Lee, Hyungjun Jang, <span class="me">Sungbin Kim</span>, Sungwoo Kim, Wonho Cho, and Won Woo Ro</p>
+          <p class="where">IEEE/ACM International Symposium on Microarchitecture (MICRO), 2023</p>
+          <div class="links"><details><summary>Abstract</summary><p class="abstract">Since conventional Deep Neural Networks (DNNs) use real numbers as their data, they are unable to capture the imaginary values and the correlations between real and imaginary values in applications that use complex numbers. To address this limitation, Complex Valued Neural Networks (CVNNs) have been introduced, enabling to capture the context of complex numbers for various applications such as Magnetic Resonance Imaging (MRI), radar, and sensing. CVNNs handle their data with complex numbers and adopt complex number arithmetic to their layer operations, so they exhibit distinct design challenges with real-valued DNNs. The first challenge is the data representation of the complex number, which requires two values for a single data, doubling the total data size of the networks. Moreover, due to the unique operations of the complex-valued layers, CVNNs require a specialized scheduling policy to fully utilize the hardware resources and achieve optimal performance. To mitigate the design challenges, we propose software and hardware co-design techniques that effectively resolves the memory and compute overhead of CVNNs. First, we propose Polar Form Aware Quantization (PAQ) that utilizes the characteristics of the complex number and their unique value distribution on CVNNs. Then, we propose our hardware accelerator that supports PAQ and CVNN operations. Lastly, we design a CVNN-aware scheduling scheme that optimizes the performance and resource utilization of an accelerator by aiming at the special layer operations of CVNN. PAQ achieves 62.5% data compression over CVNNs using FP16 while retaining a similar error with INT8 quantization, and our hardware support PAQ with only 2% area overhead over conventional systolic array architecture. In our evaluation, PAQ hardware with the scheduling scheme achieves a 32% lower latency and 30% lower energy consumption than other accelerators.</p></details><a href="https://dl.acm.org/doi/10.1145/3613424.3614287">Paper</a><details><summary>BibTeX</summary><pre class="bib">@inproceedings{lee2023exploiting,
+  author    = {Hyunwuk Lee and Hyungjun Jang and Sungbin Kim and Sungwoo Kim and Wonho Cho and Won Woo Ro},
+  title     = {{Exploiting Inherent Properties of Complex Numbers for Accelerating Complex Valued Neural Networks}},
+  booktitle = {Proceedings of the 56th Annual IEEE/ACM International Symposium on Microarchitecture (MICRO &#x27;23)},
+  year      = {2023},
+  pages     = {1121--1134},
+  publisher = {ACM},
+  doi       = {10.1145/3613424.3614287}
+}</pre></details></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ul class="rows">
+        <li><span class="when">Mar 2026 – Present</span><span class="what"><strong>Visiting Scholar, Georgia Institute of Technology</strong><span class="sub">Atlanta, GA, USA · Advisor: Prof. Yingyan (Celine) Lin (<a href="https://eiclab.scs.gatech.edu/">EIC Lab</a>) · Multi-agent systems and diffusion language models</span></span></li>
+        <li><span class="when">Mar 2021 – Aug 2021</span><span class="what"><strong>Undergraduate Research Intern, Korea Institute of Science and Technology (KIST)</strong><span class="sub">Seoul, Korea · Center for Neuromorphic Engineering · Efficient SNN hand-tracking hardware design</span></span></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><span class="when">Sep 2023 – Feb 2027</span><span class="what"><strong>Ph.D., Electrical and Electronic Engineering, Yonsei University</strong><span class="sub">Seoul, Korea · Advisor: Prof. Won Woo Ro (<a href="http://escal.yonsei.ac.kr/">ESCAL</a>) · Expected Feb 2027<br>Dissertation: <em>Algorithm and Hardware Co-Design for Efficient Diffusion Model Inference</em></span></span></li>
+        <li><span class="when">Sep 2021 – Aug 2023</span><span class="what"><strong>M.S., Electrical and Electronic Engineering, Yonsei University</strong><span class="sub">Seoul, Korea · Advisor: Prof. Won Woo Ro</span></span></li>
+        <li><span class="when">Mar 2015 – Aug 2021</span><span class="what"><strong>B.S., Electronic and IT Media Engineering, Seoul National University of Science and Technology</strong><span class="sub">Seoul, Korea</span></span></li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Research projects</h2>
+      <ul class="rows">
+        <li><span class="when">Jul 2025 – Feb 2026</span><span class="what"><strong>Research on operating systems of memory-centric AI computing system</strong><span class="sub">Samsung Electronics</span></span></li>
+        <li><span class="when">Jul 2025 – Feb 2026</span><span class="what"><strong>Plug &amp; Play (P&amp;P) Chiplet Integration Research Center</strong><span class="sub">Korean Government</span></span></li>
+        <li><span class="when">Jan 2025 – Feb 2026</span><span class="what"><strong>In-DRAM PIM Boosts On-Device AI</strong><span class="sub">Samsung Electronics</span></span></li>
+        <li><span class="when">Jan 2025 – Jul 2025</span><span class="what"><strong>Memory-Centric Architecture Using the Reconfigurable PIM Devices</strong><span class="sub">Korean Government</span></span></li>
+        <li><span class="when">Feb 2024 – Feb 2026</span><span class="what"><strong>Development of PIM Software Architecture based on Data-Flow Computing</strong><span class="sub">Korean Government</span></span></li>
+        <li><span class="when">Mar 2022 – Dec 2023</span><span class="what"><strong>Research on Storage-Class Memory for Data-Intensive Applications</strong><span class="sub">Samsung Electronics</span></span></li>
+        <li><span class="when">Sep 2021 – Jul 2022</span><span class="what"><strong>Development of Reconfigurable Artificial Neural Network Accelerator and Instruction Set Architecture</strong><span class="sub">Korean Government</span></span></li>
+      </ul>
+    </section>
+
+    <section id="service">
+      <h2>Academic service</h2>
+      <ul class="rows">
+        <li><span class="when">2026</span><span class="what"><strong>Reviewer, IEEE Transactions on Computers (TC)</strong></span></li>
+        <li><span class="when">2026</span><span class="what"><strong>Reciprocal Reviewer, Conference on Machine Learning and Systems (MLSys 2027)</strong></span></li>
+      </ul>
+    </section>
+
+    <section id="honors">
+      <h2>Honors and teaching</h2>
+      <ul class="rows">
+        <li><span class="when">2026</span><span class="what"><strong>Samsung Industry-Academic Research Project Paper Award</strong><span class="sub">For SLICE (ISCA 2026), as a co-author</span></span></li>
+        <li><span class="when">Jul 2024</span><span class="what"><strong>Excellence Award, Performance Presentation</strong><span class="sub">Automotive System IC Fusion Human Resource Research Center</span></span></li>
+        <li><span class="when">Sep 2022 – Dec 2022</span><span class="what"><strong>Teaching Assistant, EEE6668 Embedded S/W Lab.</strong><span class="sub">Yonsei University</span></span></li>
+      </ul>
+    </section>
+  </main>
+
+</div>
+<footer>© Sungbin Kim · Last updated December 2026</footer>
+</body>
+</html>
